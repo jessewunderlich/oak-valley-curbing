@@ -45,10 +45,26 @@ const benefits = [
 ];
 
 const process = [
-  { step: "01", title: "Free On-Site Quote", body: "We walk your property, measure, and give you a number — no pressure." },
-  { step: "02", title: "Trench", body: "We mark and trench the line where the curb will go, following any curve you want." },
-  { step: "03", title: "Lay the Curb", body: "Continuous concrete extruded on site — no joints, no breaks, no rotting edges." },
-  { step: "04", title: "Add a Stamp", body: "If desired: pick your color and stamp pattern. Cures in a week. Lasts decades." },
+  {
+    step: "01",
+    title: "Free On-Site Quote",
+    body: "We walk your property, measure, and give you a number — no pressure.",
+  },
+  {
+    step: "02",
+    title: "Trench",
+    body: "We mark and trench the line where the curb will go, following any curve you want.",
+  },
+  {
+    step: "03",
+    title: "Lay the Curb",
+    body: "Continuous concrete extruded on site — no joints, no breaks, no rotting edges.",
+  },
+  {
+    step: "04",
+    title: "Add a Stamp",
+    body: "If desired: pick your color and stamp pattern. Cures in a week. Lasts decades.",
+  },
 ];
 
 const colors = [
@@ -104,13 +120,28 @@ function Nav() {
   return (
     <header className="sticky top-0 z-50 backdrop-blur bg-[var(--background)]/85 border-b border-[var(--muted)]/20">
       <div className="max-w-6xl mx-auto px-5 py-3 flex items-center justify-between gap-3">
-        <Link href="#top" className="flex items-center gap-2.5" onClick={() => setOpen(false)}>
-          <Image src="/brand/logo-sm.png" alt="Oak Valley Curbing logo" width={40} height={40} className="w-10 h-10" priority />
-          <span className="font-display text-lg md:text-xl tracking-tight">Oak Valley Curbing</span>
+        <Link
+          href="#top"
+          className="flex items-center gap-2.5"
+          onClick={() => setOpen(false)}
+        >
+          <Image
+            src="/brand/logo-sm.png"
+            alt="Oak Valley Curbing logo"
+            width={40}
+            height={40}
+            className="w-10 h-10"
+            priority
+          />
+          <span className="font-display text-lg md:text-xl tracking-tight">
+            Oak Valley Curbing
+          </span>
         </Link>
         <nav className="hidden md:flex gap-7 text-sm">
           {links.map(([href, label]) => (
-            <a key={href} href={href} className="hover:text-[var(--accent)]">{label}</a>
+            <a key={href} href={href} className="hover:text-[var(--accent)]">
+              {label}
+            </a>
           ))}
         </nav>
         <div className="flex items-center gap-2">
@@ -128,11 +159,28 @@ function Nav() {
             onClick={() => setOpen(!open)}
             className="md:hidden p-2 rounded-lg hover:bg-[var(--muted)]/20"
           >
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
               {open ? (
-                <><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></>
+                <>
+                  <line x1="18" y1="6" x2="6" y2="18" />
+                  <line x1="6" y1="6" x2="18" y2="18" />
+                </>
               ) : (
-                <><line x1="3" y1="7" x2="21" y2="7" /><line x1="3" y1="12" x2="21" y2="12" /><line x1="3" y1="17" x2="21" y2="17" /></>
+                <>
+                  <line x1="3" y1="7" x2="21" y2="7" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="17" x2="21" y2="17" />
+                </>
               )}
             </svg>
           </button>
@@ -187,8 +235,9 @@ export default function Home() {
             Decorative Concrete Curbing for Minnesota Lakes Country.
           </h1>
           <p className="mt-6 max-w-2xl text-lg md:text-xl text-[var(--background)]/90">
-            Custom stamped borders that define your beds, protect your landscaping,
-            and last for decades. Free on-site quotes — built one curve at a time.
+            Custom stamped borders that define your beds, protect your
+            landscaping, and last for decades. Free on-site quotes — built one
+            curve at a time.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
@@ -210,8 +259,12 @@ export default function Home() {
       {/* Services */}
       <section id="services" className="max-w-6xl mx-auto px-5 py-24">
         <div className="max-w-2xl mb-12">
-          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">What we do</p>
-          <h2 className="font-display text-4xl md:text-5xl">Continuous concrete edging, built on your property.</h2>
+          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">
+            What we do
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl">
+            Continuous concrete edging, built on your property.
+          </h2>
         </div>
         <div className="grid md:grid-cols-3 gap-6">
           {services.map((s) => (
@@ -220,40 +273,85 @@ export default function Home() {
               className="p-7 rounded-2xl bg-white border border-[var(--muted)]/30 hover:border-[var(--accent)]/50 transition-colors"
             >
               <h3 className="font-display text-2xl mb-3">{s.title}</h3>
-              <p className="text-[var(--foreground)]/75 leading-relaxed">{s.body}</p>
+              <p className="text-[var(--foreground)]/75 leading-relaxed">
+                {s.body}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Gallery */}
-      <section id="gallery" className="bg-[var(--secondary)]/95 text-[var(--background)] py-24">
+      <section
+        id="gallery"
+        className="bg-[var(--secondary)]/95 text-[var(--background)] py-24"
+      >
         <div className="max-w-6xl mx-auto px-5">
           <div className="flex items-end justify-between mb-12 flex-wrap gap-4">
             <div>
-              <p className="uppercase tracking-[0.2em] text-xs text-[var(--background)]/70 mb-3">Recent work</p>
-              <h2 className="font-display text-4xl md:text-5xl">Built across the lakes.</h2>
+              <p className="uppercase tracking-[0.2em] text-xs text-[var(--background)]/70 mb-3">
+                Recent work
+              </p>
+              <h2 className="font-display text-4xl md:text-5xl">
+                Built across the lakes.
+              </h2>
             </div>
-            <a href={FB_URL} target="_blank" rel="noopener" className="text-sm underline underline-offset-4 hover:text-[var(--accent)]">
+            <a
+              href={FB_URL}
+              target="_blank"
+              rel="noopener"
+              className="text-sm underline underline-offset-4 hover:text-[var(--accent)]"
+            >
               See more on Facebook →
             </a>
           </div>
           <div className="grid md:grid-cols-6 gap-4 auto-rows-[280px] md:auto-rows-[300px]">
             <figure className="relative overflow-hidden rounded-2xl group md:col-span-4 md:row-span-2">
-              <Image src={gallery[0].src} alt={gallery[0].alt} fill sizes="(max-width: 768px) 100vw, 66vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">{gallery[0].caption}</figcaption>
+              <Image
+                src={gallery[0].src}
+                alt={gallery[0].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 66vw"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[0].caption}
+              </figcaption>
             </figure>
             <figure className="relative overflow-hidden rounded-2xl group md:col-span-2">
-              <Image src={gallery[1].src} alt={gallery[1].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">{gallery[1].caption}</figcaption>
+              <Image
+                src={gallery[1].src}
+                alt={gallery[1].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[1].caption}
+              </figcaption>
             </figure>
             <figure className="relative overflow-hidden rounded-2xl group md:col-span-2">
-              <Image src={gallery[2].src} alt={gallery[2].alt} fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover group-hover:scale-[1.03] transition-transform duration-500" />
-              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">{gallery[2].caption}</figcaption>
+              <Image
+                src={gallery[2].src}
+                alt={gallery[2].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 33vw"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[2].caption}
+              </figcaption>
             </figure>
           </div>
           <div className="mt-6 text-right">
-            <a href={FB_URL} target="_blank" rel="noopener" className="text-sm text-[var(--background)]/80 underline underline-offset-4 hover:text-[var(--accent)]">See every job on Facebook →</a>
+            <a
+              href={FB_URL}
+              target="_blank"
+              rel="noopener"
+              className="text-sm text-[var(--background)]/80 underline underline-offset-4 hover:text-[var(--accent)]"
+            >
+              See every job on Facebook →
+            </a>
           </div>
         </div>
       </section>
@@ -261,32 +359,52 @@ export default function Home() {
       {/* Benefits */}
       <section className="max-w-6xl mx-auto px-5 py-24">
         <div className="max-w-2xl mb-12">
-          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">Why concrete curbing</p>
-          <h2 className="font-display text-4xl md:text-5xl">It outlasts everything else you can put around a bed.</h2>
+          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">
+            Why concrete curbing
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl">
+            It outlasts everything else you can put around a bed.
+          </h2>
         </div>
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
           {benefits.map((b) => (
-            <div key={b.title} className="border-t-2 border-[var(--accent)] pt-5">
+            <div
+              key={b.title}
+              className="border-t-2 border-[var(--accent)] pt-5"
+            >
               <h3 className="font-display text-xl mb-2">{b.title}</h3>
-              <p className="text-sm text-[var(--foreground)]/75 leading-relaxed">{b.body}</p>
+              <p className="text-sm text-[var(--foreground)]/75 leading-relaxed">
+                {b.body}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
       {/* Process */}
-      <section id="process" className="bg-white py-24 border-y border-[var(--muted)]/20">
+      <section
+        id="process"
+        className="bg-white py-24 border-y border-[var(--muted)]/20"
+      >
         <div className="max-w-6xl mx-auto px-5">
           <div className="max-w-2xl mb-12">
-            <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">Process</p>
-            <h2 className="font-display text-4xl md:text-5xl">From quote to cure in under a week.</h2>
+            <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">
+              Process
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl">
+              From quote to cure in under a week.
+            </h2>
           </div>
           <ol className="grid md:grid-cols-4 gap-6">
             {process.map((p) => (
               <li key={p.step} className="relative">
-                <div className="font-display text-5xl text-[var(--accent)] mb-2">{p.step}</div>
+                <div className="font-display text-5xl text-[var(--accent)] mb-2">
+                  {p.step}
+                </div>
                 <h3 className="font-display text-xl mb-2">{p.title}</h3>
-                <p className="text-sm text-[var(--foreground)]/75 leading-relaxed">{p.body}</p>
+                <p className="text-sm text-[var(--foreground)]/75 leading-relaxed">
+                  {p.body}
+                </p>
               </li>
             ))}
           </ol>
@@ -296,20 +414,30 @@ export default function Home() {
       {/* Colors */}
       <section className="max-w-6xl mx-auto px-5 py-24">
         <div className="max-w-2xl mb-12">
-          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">Colors & stamps</p>
-          <h2 className="font-display text-4xl md:text-5xl">Pick a color that matches your home.</h2>
+          <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">
+            Colors & stamps
+          </p>
+          <h2 className="font-display text-4xl md:text-5xl">
+            Pick a color that matches your home.
+          </h2>
           <p className="mt-4 text-[var(--foreground)]/75">
-            We bring full color samples to your free quote. Charcoal, walnut, natural gray, and custom
-            blends available, plus your choice of stamp pattern.
+            We bring full color samples to your free quote. Charcoal, walnut,
+            natural gray, and custom blends available, plus your choice of stamp
+            pattern.
           </p>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {colors.map((c) => (
-            <div key={c.name} className="rounded-2xl overflow-hidden border border-[var(--muted)]/30">
+            <div
+              key={c.name}
+              className="rounded-2xl overflow-hidden border border-[var(--muted)]/30"
+            >
               <div className="h-32" style={{ background: c.hex }} aria-hidden />
               <div className="p-4 bg-white">
                 <p className="font-medium">{c.name}</p>
-                <p className="text-xs text-[var(--foreground)]/75 mt-1">{c.hex}</p>
+                <p className="text-xs text-[var(--foreground)]/75 mt-1">
+                  {c.hex}
+                </p>
               </div>
             </div>
           ))}
@@ -317,14 +445,22 @@ export default function Home() {
       </section>
 
       {/* Service area */}
-      <section id="area" className="bg-[var(--foreground)] text-[var(--background)] py-24">
+      <section
+        id="area"
+        className="bg-[var(--foreground)] text-[var(--background)] py-24"
+      >
         <div className="max-w-6xl mx-auto px-5 grid md:grid-cols-2 gap-12 items-center">
           <div>
-            <p className="uppercase tracking-[0.2em] text-xs text-[var(--background)]/70 mb-3">Service area</p>
-            <h2 className="font-display text-4xl md:text-5xl mb-5">Wadena and the Minnesota lakes.</h2>
+            <p className="uppercase tracking-[0.2em] text-xs text-[var(--background)]/70 mb-3">
+              Service area
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl mb-5">
+              Wadena and the Minnesota lakes.
+            </h2>
             <p className="text-[var(--background)]/80 leading-relaxed">
-              Based in Wadena, working across the lakes region. Not sure if we cover your area?
-              Call — if we don&apos;t, we probably know who does.
+              Based in Wadena, working across the lakes region. Not sure if we
+              cover your area? Call — if we don&apos;t, we probably know who
+              does.
             </p>
           </div>
           <ul className="grid grid-cols-2 gap-3">
@@ -342,11 +478,16 @@ export default function Home() {
       <section id="quote" className="max-w-6xl mx-auto px-5 py-24">
         <div className="grid md:grid-cols-2 gap-12">
           <div>
-            <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">Free quote</p>
-            <h2 className="font-display text-4xl md:text-5xl mb-5">Tell us about your project.</h2>
+            <p className="uppercase tracking-[0.2em] text-xs text-[var(--accent)] mb-3">
+              Free quote
+            </p>
+            <h2 className="font-display text-4xl md:text-5xl mb-5">
+              Tell us about your project.
+            </h2>
             <p className="text-[var(--foreground)]/75 leading-relaxed mb-7">
-              Most quotes happen in a quick on-site visit. Send us a few details and Dan will
-              call within one business day to schedule a free measurement — no pressure, no obligation.
+              Most quotes happen in a quick on-site visit. Send us a few details
+              and Dan will call within one business day to schedule a free
+              measurement — no pressure, no obligation.
             </p>
             <div className="space-y-3 text-sm">
               <p>
@@ -354,16 +495,35 @@ export default function Home() {
                 <span className="font-medium">Dan Butzin</span>
               </p>
               <p>
-                <span className="text-[var(--foreground)]/75">Call or text:</span>{" "}
-                <a href={`tel:${PHONE_TEL}`} className="font-medium underline underline-offset-4">{PHONE_DISPLAY}</a>
+                <span className="text-[var(--foreground)]/75">
+                  Call or text:
+                </span>{" "}
+                <a
+                  href={`tel:${PHONE_TEL}`}
+                  className="font-medium underline underline-offset-4"
+                >
+                  {PHONE_DISPLAY}
+                </a>
               </p>
               <p>
                 <span className="text-[var(--foreground)]/75">Email:</span>{" "}
-                <a href={`mailto:${EMAIL}`} className="font-medium underline underline-offset-4">{EMAIL}</a>
+                <a
+                  href={`mailto:${EMAIL}`}
+                  className="font-medium underline underline-offset-4"
+                >
+                  {EMAIL}
+                </a>
               </p>
               <p>
                 <span className="text-[var(--foreground)]/75">Facebook:</span>{" "}
-                <a href={FB_URL} target="_blank" rel="noopener" className="font-medium underline underline-offset-4">facebook.com/oakvalleycurbing</a>
+                <a
+                  href={FB_URL}
+                  target="_blank"
+                  rel="noopener"
+                  className="font-medium underline underline-offset-4"
+                >
+                  facebook.com/oakvalleycurbing
+                </a>
               </p>
               <p>
                 <span className="text-[var(--foreground)]/75">Based in:</span>{" "}
@@ -387,7 +547,9 @@ export default function Home() {
             />
             <div className="grid grid-cols-2 gap-4">
               <label className="block">
-                <span className="text-sm text-[var(--foreground)]/70">Name</span>
+                <span className="text-sm text-[var(--foreground)]/70">
+                  Name
+                </span>
                 <input
                   required
                   name="name"
@@ -395,7 +557,9 @@ export default function Home() {
                 />
               </label>
               <label className="block">
-                <span className="text-sm text-[var(--foreground)]/70">Phone</span>
+                <span className="text-sm text-[var(--foreground)]/70">
+                  Phone
+                </span>
                 <input
                   required
                   type="tel"
@@ -405,7 +569,9 @@ export default function Home() {
               </label>
             </div>
             <label className="block">
-              <span className="text-sm text-[var(--foreground)]/70">Email (optional)</span>
+              <span className="text-sm text-[var(--foreground)]/70">
+                Email (optional)
+              </span>
               <input
                 type="email"
                 name="email"
@@ -413,7 +579,9 @@ export default function Home() {
               />
             </label>
             <label className="block">
-              <span className="text-sm text-[var(--foreground)]/70">Property address or city</span>
+              <span className="text-sm text-[var(--foreground)]/70">
+                Property address or city
+              </span>
               <input
                 required
                 name="address"
@@ -421,7 +589,9 @@ export default function Home() {
               />
             </label>
             <label className="block">
-              <span className="text-sm text-[var(--foreground)]/70">Tell us about the project</span>
+              <span className="text-sm text-[var(--foreground)]/70">
+                Tell us about the project
+              </span>
               <textarea
                 name="message"
                 rows={4}
@@ -445,11 +615,33 @@ export default function Home() {
       {/* Footer */}
       <footer className="bg-[var(--foreground)] text-[var(--background)]/75 py-10 border-t border-white/5">
         <div className="max-w-6xl mx-auto px-5 flex flex-wrap gap-4 justify-between text-sm">
-          <p>© {new Date().getFullYear()} Oak Valley Curbing · Wadena, MN</p>
+          <p>
+            © {new Date().getFullYear()} Oak Valley Curbing · Wadena, MN · Built
+            by{" "}
+            <a
+              href="https://sardonyx.software"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="underline underline-offset-2 transition-colors hover:text-white"
+            >
+              Sardonyx Software
+            </a>
+          </p>
           <div className="flex gap-5">
-            <a href={`tel:${PHONE_TEL}`} className="hover:text-[var(--accent)]">{PHONE_DISPLAY}</a>
-            <a href={`mailto:${EMAIL}`} className="hover:text-[var(--accent)]">Email</a>
-            <a href={FB_URL} target="_blank" rel="noopener" className="hover:text-[var(--accent)]">Facebook</a>
+            <a href={`tel:${PHONE_TEL}`} className="hover:text-[var(--accent)]">
+              {PHONE_DISPLAY}
+            </a>
+            <a href={`mailto:${EMAIL}`} className="hover:text-[var(--accent)]">
+              Email
+            </a>
+            <a
+              href={FB_URL}
+              target="_blank"
+              rel="noopener"
+              className="hover:text-[var(--accent)]"
+            >
+              Facebook
+            </a>
           </div>
         </div>
       </footer>
