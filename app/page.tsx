@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, useSyncExternalStore } from "react";
 
 const PHONE_DISPLAY = "(218) 539-0694";
 const PHONE_TEL = "+12185390694";
@@ -89,6 +89,33 @@ const serviceArea = [
   "Long Prairie",
 ];
 
+const faqs = [
+  {
+    q: "How much does curbing cost?",
+    a: "Every yard is different, so we quote after a free on-site visit. We walk your property, measure, and give you a number with no pressure.",
+  },
+  {
+    q: "How long does it take?",
+    a: "From quote to cure in under a week. The curb is laid in one visit and cures in about a week.",
+  },
+  {
+    q: "How long does it last?",
+    a: "Decades. It is continuous concrete with no joints and nothing to rot, so there is no annual edging and no plastic to replace.",
+  },
+  {
+    q: "Can it follow curves?",
+    a: "Yes. We trench and lay the curb along any line you want, from straight borders to flowing flower bed curves.",
+  },
+  {
+    q: "Can I choose a color or pattern?",
+    a: "Yes. Stamping is optional, and you can pick a color and stamp pattern. Popular colors are Charcoal Slate, Walnut, Natural Gray and Terra.",
+  },
+  {
+    q: "Where do you work?",
+    a: "Wadena, Perham, Detroit Lakes, Park Rapids and the surrounding Minnesota lakes country. If you are not sure we reach you, call and ask.",
+  },
+];
+
 const gallery = [
   {
     src: "/gallery/lakefront-curb.jpg",
@@ -106,6 +133,36 @@ const gallery = [
     caption: "Install in progress",
   },
 ];
+
+function subscribeNoop() {
+  return () => {};
+}
+
+function QuoteStatus() {
+  const search = useSyncExternalStore(
+    subscribeNoop,
+    () => window.location.search,
+    () => "",
+  );
+  const params = new URLSearchParams(search);
+  const sent = params.get("sent");
+  const error = params.get("error");
+  if (!sent && !error) return null;
+  return (
+    <div
+      role="status"
+      className={`rounded-xl px-5 py-4 text-sm border ${
+        sent
+          ? "bg-white border-[var(--accent)] text-[var(--foreground)]"
+          : "bg-white border-red-700/40 text-red-800"
+      }`}
+    >
+      {sent
+        ? "Thanks! Your request is in. We will get back to you soon."
+        : `We could not send that. Please call or text ${PHONE_DISPLAY} and we will get you a quote.`}
+    </div>
+  );
+}
 
 function Nav() {
   const [open, setOpen] = useState(false);
@@ -125,14 +182,6 @@ function Nav() {
           className="flex items-center gap-2.5"
           onClick={() => setOpen(false)}
         >
-          <Image
-            src="/brand/logo-sm.png"
-            alt="Oak Valley Curbing logo"
-            width={40}
-            height={40}
-            className="w-10 h-10"
-            priority
-          />
           <span className="font-display text-lg md:text-xl tracking-tight">
             Oak Valley Curbing
           </span>
@@ -444,6 +493,31 @@ export default function Home() {
         </div>
       </section>
 
+      {/* FAQ */}
+      <section id="faq" className="max-w-3xl mx-auto px-5 py-24">
+        <h2 className="font-display text-3xl md:text-4xl tracking-tight">
+          Common questions
+        </h2>
+        <div className="mt-10 divide-y divide-[var(--muted)]/30 border-y border-[var(--muted)]/30">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-5">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span
+                  aria-hidden="true"
+                  className="text-2xl leading-none text-[var(--accent)] transition-transform group-open:rotate-45"
+                >
+                  +
+                </span>
+              </summary>
+              <p className="mt-3 text-[var(--foreground)]/75 leading-relaxed">
+                {f.a}
+              </p>
+            </details>
+          ))}
+        </div>
+      </section>
+
       {/* Service area */}
       <section
         id="area"
@@ -531,6 +605,7 @@ export default function Home() {
               </p>
             </div>
           </div>
+          <QuoteStatus />
           <form
             action="/api/quote"
             method="POST"
