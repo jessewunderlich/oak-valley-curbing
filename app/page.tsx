@@ -138,6 +138,18 @@ function subscribeNoop() {
   return () => {};
 }
 
+const pageLoadedAt = Date.now();
+
+// Stamped after hydration so the server can reject instant bot submissions.
+function LoadedAtField() {
+  const value = useSyncExternalStore(
+    subscribeNoop,
+    () => String(pageLoadedAt),
+    () => "",
+  );
+  return <input type="hidden" name="loadedAt" value={value} readOnly />;
+}
+
 function QuoteStatus() {
   const search = useSyncExternalStore(
     subscribeNoop,
@@ -612,6 +624,7 @@ export default function Home() {
             className="bg-white rounded-2xl p-7 border border-[var(--muted)]/30 space-y-4"
           >
             {/* Honeypot - hidden from real users */}
+            <LoadedAtField />
             <input
               type="text"
               name="website"
