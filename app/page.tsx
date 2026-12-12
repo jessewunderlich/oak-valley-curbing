@@ -150,6 +150,11 @@ const gallery = [
     alt: "Curved concrete curbing following a lake shoreline beside boat lifts, with a compact excavator on site",
     caption: "Lakeshore curbing",
   },
+  {
+    src: "/gallery/curved-bed-patio-brown.jpg",
+    alt: "Brown stamped concrete curbing in a sweeping curve around a mum flower bed beside a stamped patio",
+    caption: "Walnut curb around a patio bed",
+  },
 ];
 
 function subscribeNoop() {
@@ -469,16 +474,28 @@ export default function Home() {
                 {gallery[4].caption}
               </figcaption>
             </figure>
-            <figure className="relative overflow-hidden rounded-2xl group md:col-span-6 md:row-span-1">
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
               <Image
                 src={gallery[5].src}
                 alt={gallery[5].alt}
                 fill
-                sizes="(max-width: 768px) 100vw, 1152px"
+                sizes="(max-width: 768px) 100vw, 576px"
                 className="object-cover object-[50%_60%] group-hover:scale-[1.03] transition-transform duration-500"
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
                 {gallery[5].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
+              <Image
+                src={gallery[6].src}
+                alt={gallery[6].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[6].caption}
               </figcaption>
             </figure>
           </div>
