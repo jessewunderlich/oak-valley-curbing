@@ -3,12 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
+import Estimator from "./Estimator";
+import Reviews from "./Reviews";
 
 const PHONE_DISPLAY = "(218) 539-0694";
 const PHONE_TEL = "+12185390694";
 const EMAIL = "dan@oakvalleycurbing.com";
 const FB_URL = "https://www.facebook.com/profile.php?id=61577341783607";
-const ADDRESS = "61257 Leaf River Rd, Wadena, MN";
+// City only on purpose: the street address is not shown publicly.
+const CITY = "Wadena, MN";
 
 const services = [
   {
@@ -182,6 +185,7 @@ function Nav() {
     ["#services", "Services"],
     ["#gallery", "Gallery"],
     ["#process", "Process"],
+    ["#estimate", "Estimate"],
     ["#faq", "FAQ"],
     ["#area", "Service Area"],
     ["#quote", "Quote"],
@@ -315,6 +319,29 @@ export default function Home() {
             </a>
           </div>
         </div>
+      </section>
+
+      {/* Trust strip */}
+      <section
+        aria-label="Why homeowners trust Oak Valley Curbing"
+        className="bg-white border-b border-[var(--muted)]/20"
+      >
+        <ul className="max-w-6xl mx-auto px-5 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-sm font-medium">
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+            />
+            Insured
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+            />
+            In business since 2022
+          </li>
+        </ul>
       </section>
 
       {/* Services */}
@@ -505,6 +532,12 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Price estimator */}
+      <Estimator />
+
+      {/* Reviews (hidden until real reviews or a Google link exist) */}
+      <Reviews />
+
       {/* FAQ */}
       <section id="faq" className="max-w-3xl mx-auto px-5 py-24">
         <h2 className="font-display text-3xl md:text-4xl tracking-tight">
@@ -613,7 +646,7 @@ export default function Home() {
               </p>
               <p>
                 <span className="text-[var(--foreground)]/75">Based in:</span>{" "}
-                <span className="font-medium">{ADDRESS}</span>
+                <span className="font-medium">{CITY}</span>
               </p>
             </div>
           </div>

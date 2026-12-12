@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { REVIEWS, reviewSchema } from "./reviews";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -82,7 +83,6 @@ export default function RootLayout({
               url: "https://oakvalleycurbing.com",
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "61257 Leaf River Rd",
                 addressLocality: "Wadena",
                 addressRegion: "MN",
                 addressCountry: "US",
@@ -99,7 +99,9 @@ export default function RootLayout({
               ],
               priceRange: "$$",
               sameAs: ["https://www.facebook.com/profile.php?id=61577341783607"],
+              foundingDate: "2022",
               founder: { "@type": "Person", name: "Dan Butzin" },
+              ...reviewSchema(REVIEWS),
               contactPoint: {
                 "@type": "ContactPoint",
                 telephone: "+1-218-539-0694",
