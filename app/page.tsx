@@ -3,12 +3,15 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
+import Estimator from "./Estimator";
+import Reviews from "./Reviews";
 
 const PHONE_DISPLAY = "(218) 539-0694";
 const PHONE_TEL = "+12185390694";
 const EMAIL = "dan@oakvalleycurbing.com";
 const FB_URL = "https://www.facebook.com/profile.php?id=61577341783607";
-const ADDRESS = "61257 Leaf River Rd, Wadena, MN";
+// City only on purpose: the street address is not shown publicly.
+const CITY = "Wadena, MN";
 
 const services = [
   {
@@ -132,6 +135,41 @@ const gallery = [
     alt: "Installer laying concrete curbing along a foundation bed",
     caption: "Install in progress",
   },
+  {
+    src: "/gallery/curved-bed-patio.jpg",
+    alt: "Charcoal stamped concrete curbing in a curved line around a flower bed beside a patio",
+    caption: "Curved flower bed at a lake home",
+  },
+  {
+    src: "/gallery/curb-layout-lakehome.jpg",
+    alt: "Newly formed curved concrete curbing laid out on bare soil in front of a stone and stucco home",
+    caption: "Fresh curb layout, ready for planting",
+  },
+  {
+    src: "/gallery/lakeshore-curb.jpg",
+    alt: "Curved concrete curbing following a lake shoreline beside boat lifts, with a compact excavator on site",
+    caption: "Lakeshore curbing",
+  },
+  {
+    src: "/gallery/curved-bed-patio-brown.jpg",
+    alt: "Brown stamped concrete curbing in a sweeping curve around a mum flower bed beside a stamped patio",
+    caption: "Walnut curb around a patio bed",
+  },
+  {
+    src: "/gallery/walkway-curb-lodge.jpg",
+    alt: "Charcoal curbing in a sweeping curve along a paver walkway to a timber-frame lodge-style home at dusk",
+    caption: "Charcoal curb along a paver walkway",
+  },
+  {
+    src: "/gallery/lakefront-lawn-curb.jpg",
+    alt: "Free-form charcoal stamped curbing loop in a lakefront lawn, with trees, a dock and the lake at dusk behind it",
+    caption: "Free-form curb on a lakefront lawn",
+  },
+  {
+    src: "/gallery/tree-ring-curb.jpg",
+    alt: "Charcoal stamped curbing in a rounded oval around a young tree in a lawn, in front of a gray lake home",
+    caption: "Tree ring curb",
+  },
 ];
 
 function subscribeNoop() {
@@ -182,6 +220,7 @@ function Nav() {
     ["#services", "Services"],
     ["#gallery", "Gallery"],
     ["#process", "Process"],
+    ["#estimate", "Estimate"],
     ["#faq", "FAQ"],
     ["#area", "Service Area"],
     ["#quote", "Quote"],
@@ -317,6 +356,29 @@ export default function Home() {
         </div>
       </section>
 
+      {/* Trust strip */}
+      <section
+        aria-label="Why homeowners trust Oak Valley Curbing"
+        className="bg-white border-b border-[var(--muted)]/20"
+      >
+        <ul className="max-w-6xl mx-auto px-5 py-5 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 text-sm font-medium">
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+            />
+            Insured
+          </li>
+          <li className="flex items-center gap-2">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-[var(--accent)]"
+            />
+            In business since 2022
+          </li>
+        </ul>
+      </section>
+
       {/* Services */}
       <section id="services" className="max-w-6xl mx-auto px-5 py-24">
         <div className="max-w-2xl mb-12">
@@ -401,6 +463,90 @@ export default function Home() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
                 {gallery[2].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3">
+              <Image
+                src={gallery[3].src}
+                alt={gallery[3].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover object-[50%_65%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[3].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3">
+              <Image
+                src={gallery[4].src}
+                alt={gallery[4].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[4].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
+              <Image
+                src={gallery[5].src}
+                alt={gallery[5].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover object-[50%_60%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[5].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
+              <Image
+                src={gallery[6].src}
+                alt={gallery[6].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[6].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
+              <Image
+                src={gallery[7].src}
+                alt={gallery[7].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover object-[50%_75%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[7].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 md:row-span-1">
+              <Image
+                src={gallery[8].src}
+                alt={gallery[8].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[8].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-6 md:row-span-1">
+              <Image
+                src={gallery[9].src}
+                alt={gallery[9].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 1152px"
+                className="object-cover object-[50%_72%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[9].caption}
               </figcaption>
             </figure>
           </div>
@@ -504,6 +650,12 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      {/* Price estimator */}
+      <Estimator />
+
+      {/* Reviews (hidden until real reviews or a Google link exist) */}
+      <Reviews />
 
       {/* FAQ */}
       <section id="faq" className="max-w-3xl mx-auto px-5 py-24">
@@ -613,7 +765,7 @@ export default function Home() {
               </p>
               <p>
                 <span className="text-[var(--foreground)]/75">Based in:</span>{" "}
-                <span className="font-medium">{ADDRESS}</span>
+                <span className="font-medium">{CITY}</span>
               </p>
             </div>
           </div>

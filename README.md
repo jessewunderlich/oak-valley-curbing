@@ -20,6 +20,24 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Site-specific notes
+
+### Tests
+
+`npm test` runs the unit tests with Node's built-in test runner (`node --test`). It runs the TypeScript files directly through Node's type stripping, so it needs Node 22.18 or newer and adds no dev dependencies. There is no CI in this repo; run it (and `npx tsc --noEmit`) before merging.
+
+### Price estimator
+
+The estimator widget is `app/Estimator.tsx`. All pricing rules and numbers live in `app/estimate.ts` as named constants (base $8 to $12 per foot, +$1/ft per option, 60 ft minimum, +$1/ft short-job charge under 100 ft). Change a number there and the page, the copy, and the tests' constants check will tell you what else to update.
+
+### Reviews
+
+The Reviews section is hidden until there is something real to show. It ships empty.
+
+- To show a customer review, append an entry to `REVIEWS` in `app/reviews.ts` (author, text, optional rating 1 to 5, optional date). Only add reviews written by real customers who agreed to have them shown.
+- To show a "Read our Google reviews" link, set `NEXT_PUBLIC_GOOGLE_BUSINESS_URL` to the https link to the Google Business Profile in Vercel (or paste it into `GOOGLE_BUSINESS_URL_FALLBACK` in `app/reviews.ts`), then redeploy.
+- Rating and review structured data (`aggregateRating`) is only added to the page's JSON-LD when real rated reviews exist. Google requires review markup to reflect genuine, verifiable reviews and generally ignores self-served review markup for a business's own page, so do not expect star ratings in search results from it.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
