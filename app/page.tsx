@@ -165,6 +165,11 @@ const gallery = [
     alt: "Free-form charcoal stamped curbing loop in a lakefront lawn, with trees, a dock and the lake at dusk behind it",
     caption: "Free-form curb on a lakefront lawn",
   },
+  {
+    src: "/gallery/tree-ring-curb.jpg",
+    alt: "Charcoal stamped curbing in a rounded oval around a young tree in a lawn, in front of a gray lake home",
+    caption: "Tree ring curb",
+  },
 ];
 
 function subscribeNoop() {
@@ -530,6 +535,18 @@ export default function Home() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
                 {gallery[8].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-6 md:row-span-1">
+              <Image
+                src={gallery[9].src}
+                alt={gallery[9].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 1152px"
+                className="object-cover object-[50%_72%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[9].caption}
               </figcaption>
             </figure>
           </div>
