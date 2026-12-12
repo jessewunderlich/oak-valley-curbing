@@ -140,6 +140,11 @@ const gallery = [
     alt: "Charcoal stamped concrete curbing in a curved line around a flower bed beside a patio",
     caption: "Curved flower bed at a lake home",
   },
+  {
+    src: "/gallery/curb-layout-lakehome.jpg",
+    alt: "Newly formed curved concrete curbing laid out on bare soil in front of a stone and stucco home",
+    caption: "Fresh curb layout, ready for planting",
+  },
 ];
 
 function subscribeNoop() {
@@ -435,16 +440,28 @@ export default function Home() {
                 {gallery[2].caption}
               </figcaption>
             </figure>
-            <figure className="relative overflow-hidden rounded-2xl group md:col-span-6 h-[280px] md:h-[440px]">
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 h-[280px] md:h-[340px]">
               <Image
                 src={gallery[3].src}
                 alt={gallery[3].alt}
                 fill
-                sizes="(max-width: 768px) 100vw, 1152px"
+                sizes="(max-width: 768px) 100vw, 576px"
                 className="object-cover object-[50%_65%] group-hover:scale-[1.03] transition-transform duration-500"
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
                 {gallery[3].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-3 h-[280px] md:h-[340px]">
+              <Image
+                src={gallery[4].src}
+                alt={gallery[4].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 576px"
+                className="object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[4].caption}
               </figcaption>
             </figure>
           </div>
