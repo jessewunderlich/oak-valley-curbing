@@ -135,6 +135,11 @@ const gallery = [
     alt: "Installer laying concrete curbing along a foundation bed",
     caption: "Install in progress",
   },
+  {
+    src: "/gallery/curved-bed-patio.jpg",
+    alt: "Charcoal stamped concrete curbing in a curved line around a flower bed beside a patio",
+    caption: "Curved flower bed at a lake home",
+  },
 ];
 
 function subscribeNoop() {
@@ -428,6 +433,18 @@ export default function Home() {
               />
               <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
                 {gallery[2].caption}
+              </figcaption>
+            </figure>
+            <figure className="relative overflow-hidden rounded-2xl group md:col-span-6 h-[280px] md:h-[440px]">
+              <Image
+                src={gallery[3].src}
+                alt={gallery[3].alt}
+                fill
+                sizes="(max-width: 768px) 100vw, 1152px"
+                className="object-cover object-[50%_65%] group-hover:scale-[1.03] transition-transform duration-500"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/70 to-transparent text-sm text-white">
+                {gallery[3].caption}
               </figcaption>
             </figure>
           </div>
